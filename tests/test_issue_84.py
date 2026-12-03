@@ -18,6 +18,7 @@ from pathlib import Path
 
 import pytest
 
+from pyts.domain import YamlMapping
 from pyts.trace import setup_trace
 from pyts.yaml_io import read_yaml, write_yaml
 
@@ -33,7 +34,7 @@ def test_generated_trace_run_has_do_not_edit_header(
         "solution": "Blinky.csolution.yml",
         "target-type": "Target",
     }})
-    source = {"ctrace": {"setup": []}}
+    source: YamlMapping = {"ctrace": {"setup": []}}
     if trace_prefix is not None:
         cmsis = tmp_path / ".cmsis"
         cmsis.mkdir()
