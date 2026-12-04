@@ -28,7 +28,7 @@ from pyts.symbols import SymbolCatalog
 from pyts.trace.model import TraceSetupResult
 from pyts.trace.project import load_trace_project, required_mapping
 from pyts.trace.transform import mapping_refs, transform_trace_document
-from pyts.yaml_io import read_yaml, write_yaml
+from pyts.yaml_io import read_yaml, write_yaml_stream
 
 
 def setup_trace(
@@ -76,14 +76,13 @@ def setup_trace(
             symbol_file_directory=project.output_path.parent,
         )
 
-    project.output_path.parent.mkdir(parents=True, exist_ok=True)
     processors = processors_from_cbuild(project.cbuild_run)
     output = (
         generate_ctrace_run(transformed.document, processors, source)
         if processors and has_spec_setup(transformed.document)
         else transformed.document
     )
-    write_yaml(project.output_path, output, sort_keys=False)
+    _write_trace_run(project.output_path, output)
     if transformed.missing and not allow_missing:
         raise MissingSymbolsError(transformed.missing)
 
@@ -98,6 +97,15 @@ def setup_trace(
     )
 
 
+def _write_trace_run(path: Path, document: YamlMapping) -> None:
+    """Write generated trace YAML with a warning against manual edits."""
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as stream:
+        stream.write("# generated file *DO NOT EDIT*\n")
+        write_yaml_stream(stream, document)
+
+
 def _write_input_error(
     build_path: Path,
     trace_path: Path,
@@ -107,8 +115,7 @@ def _write_input_error(
 ) -> TraceSetupResult:
     """Replace stale output with a root diagnostic when an input is missing."""
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    write_yaml(output_path, {
+    _write_trace_run(output_path, {
         "ctrace-run": {
             "generated-by": f"pyTS v{package_version()}",
             "ctrace-setup": [],
