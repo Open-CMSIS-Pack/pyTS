@@ -50,7 +50,7 @@ lint = [
   "types-PyYAML==6.0.12.20261113",
 ]
 license = [
-  "pip-licenses>=5.5.5",
+  "pip-licenses>=6.0.1",
 ]
 installer = [
   "build>=1.6.1",
