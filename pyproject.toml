@@ -27,7 +27,7 @@ classifiers = [
   "Topic :: Software Development :: Debuggers",
 ]
 dependencies = [
-  "PyYAML>=6.0.4",
+  "PyYAML>=6.0.5",
   "pyelftools>=0.33",
 ]
 
@@ -36,21 +36,21 @@ test = [
   "pytest>=9.2.0",
 ]
 typecheck = [
-  "mypy>=2.4.1",
+  "mypy>=2.5.0",
   "pyright>=1.1.414",
   "pytest>=9.2.0",
   "types-PyYAML==6.0.12.20261113",
 ]
 lint = [
   "diff-cover>=10.6.0",
-  "mypy>=2.4.1",
+  "mypy>=2.5.0",
   "pyright>=1.1.414",
   "pytest>=9.2.0",
   "pytest-cov>=7.1.0",
   "types-PyYAML==6.0.12.20261113",
 ]
 license = [
-  "pip-licenses>=6.0.1",
+  "pip-licenses>=6.0.2",
 ]
 installer = [
   "build>=1.6.1",
